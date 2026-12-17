@@ -71,7 +71,7 @@ lsm-generate: ## Generate LSM eBPF artifacts on the host system
 	if [ "$(shell uname -s)" = 'Linux' ]; then \
 	  command -v clang >/dev/null 2>&1 || { echo 'clang is required to generate LSM eBPF bindings' >&2; exit 1; }; \
 	  command -v llvm-strip >/dev/null 2>&1 || command -v llvm-objdump >/dev/null 2>&1 || echo 'warning: llvm tools not found; ensure LLVM is installed'; \
-	  command -v bpf2go >/dev/null 2>&1 || { echo 'installing bpf2go...'; go install github.com/cilium/ebpf/cmd/bpf2go@v0.19.0; }; \
+	  command -v bpf2go >/dev/null 2>&1 || { echo 'installing bpf2go...'; go install github.com/cilium/ebpf/cmd/bpf2go@v0.22.0; }; \
 	  echo 'generating LSM BPF artifacts...'; \
 	  GOOS=linux GOARCH=$$(go env GOARCH) go generate ./internal/lsm; \
 	else \
@@ -86,7 +86,7 @@ lsm-generate-docker: ## Generate LSM artifacts inside the Docker toolchain
 	  -v "$(CURDIR)":/workspace \
 	  -w /workspace \
 	  $(LSM_DOCKER_IMAGE) \
-	  bash -lc 'set -euo pipefail; export PATH=$$PATH:/usr/local/go/bin:/go/bin; apt-get update >/dev/null; apt-get install -y --no-install-recommends clang llvm libbpf-dev pkg-config >/dev/null; go install github.com/cilium/ebpf/cmd/bpf2go@v0.19.0; make lsm-generate'
+	  bash -lc 'set -euo pipefail; export PATH=$$PATH:/usr/local/go/bin:/go/bin; apt-get update >/dev/null; apt-get install -y --no-install-recommends clang llvm libbpf-dev pkg-config >/dev/null; go install github.com/cilium/ebpf/cmd/bpf2go@v0.22.0; make lsm-generate'
 
 .PHONY: build-release
 build-release: build ## Build release artifacts and retag docker images
