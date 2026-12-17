@@ -76,7 +76,7 @@ RUN --mount=type=cache,target=/pnpm/store \
         echo "[ui] Using repository-provided assets"; \
     fi
 
-RUN go install github.com/cilium/ebpf/cmd/bpf2go@v0.19.0
+RUN go install github.com/cilium/ebpf/cmd/bpf2go@v0.22.0
 RUN go generate ./internal/lsm
 # Reduce memory usage and speed up builds using cache mounts and limited parallelism.
 RUN --mount=type=cache,target=/root/.cache/go-build \
