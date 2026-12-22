@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG GO_VERSION=1.25.3
+ARG GO_VERSION=1.26.12
 ARG DEBIAN_FRONTEND=noninteractive
 ARG UI_SOURCE=ui-build
 ARG BASE_BUILD_IMAGE=leash/build-base:latest

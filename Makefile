@@ -4,7 +4,7 @@ LEASH_IMAGE ?= ghcr.io/strongdm/leash:latest
 TARGET_IMAGE ?= ghcr.io/strongdm/coder:latest
 LEASH_ECR_LATEST ?= public.ecr.aws/s5i7k8t3/strongdm/leash:latest
 TARGET_ECR_LATEST ?= public.ecr.aws/s5i7k8t3/strongdm/coder:latest
-LSM_DOCKER_IMAGE ?= golang:1.25.3-bookworm
+LSM_DOCKER_IMAGE ?= golang:1.26.12-bookworm
 DOCKER ?= docker
 #LEASH_PLATFORMS ?= darwin/amd64 darwin/arm64 linux/amd64 linux/arm64
 # TEMP: Disable multi-arch
