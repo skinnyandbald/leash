@@ -45,7 +45,7 @@ func logPolicyEvent(event string, fields map[string]any) {
 	for k, v := range fields {
 		buf += " " + k + "=" + fmt.Sprint(v)
 	}
-	log.Printf(buf)
+	log.Printf("%s", buf)
 	if event == "policy.update" {
 		statsig.RecordPolicyUpdate(fields)
 	}
